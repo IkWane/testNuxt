@@ -2,8 +2,8 @@
 <template>
     <div class="counter-container">
         <div class="button-container">
-            <BaseButton @buttonDown="mouseDownAdd" @buttonUp="mouseUp" @buttonLeave="mouseUp" text="ADD" />
-            <BaseButton @buttonDown="mouseDownSub" @buttonUp="mouseUp" @buttonLeave="mouseUp" text="SUB" />
+            <BaseButton @buttonDown="mouseDownAdd" @buttonUp="mouseUp" @buttonLeave="mouseUp">ADD</BaseButton>
+            <BaseButton @buttonDown="mouseDownSub" @buttonUp="mouseUp" @buttonLeave="mouseUp">SUB</BaseButton>
         </div>
         <p>count = <input type="number" v-model="count"/></p>
     </div>

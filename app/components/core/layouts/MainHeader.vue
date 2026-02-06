@@ -1,18 +1,25 @@
 <template>
-    <header>
+    <header id="main-header">
         <AppLogo />
-        <MainNavBar id="navbar" :links="links" @changed="changeSelected" />
+        <MainNavBar id="navbar" :links="links" />
+        <LangSelect uniqueId="navbar" />
     </header>
 </template>
 
 <script setup>
+    import { useResourceStore } from '~/store/resource.store';
+    const resourceStore = useResourceStore();
+    const { sectionHeight } = storeToRefs(resourceStore);
     const props = defineProps({
         links: { type: Object, required: true, default: () => null}
-    })
+    });
 
-    const emit = defineEmits(["changed"]);
-
-    const changeSelected = (newValue) => emit("changed", newValue);
+    onMounted(() => {
+        sectionHeight.value = window.innerHeight - document.getElementById("main-header").offsetHeight;
+        window.addEventListener('resize', () => {
+            sectionHeight.value = window.innerHeight - document.getElementById("main-header").offsetHeight;
+        });
+    });
 </script>
 
 <style scoped lang="scss">

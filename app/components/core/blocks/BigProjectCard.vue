@@ -5,6 +5,7 @@
         <div class="big-card-separator" />
         <div id="big-card-desc">Description :</div>
         <div class="project-desc">{{ data.desc }}</div>
+        <div class="project-tags"><BaseTag v-for="(tag, index) in data.tags" :key="`tag-${data.name}-${index}`" :text="tag"/></div>
     </div>
 </template>
 
@@ -12,6 +13,7 @@
     const props = defineProps({
         data: {type: Object, required: true, default: () => null},
     })
+    console.log(props.data.tags)
 </script>
 
 <style lang="scss" scoped>
@@ -34,5 +36,11 @@
     #big-card-desc {
         @apply text-lg my-2;
         font-family: 'Ubuntu';
+    }
+    .project-tags {
+        @apply flex flex-row flex-wrap mt-4;
+        * {
+            @apply m-2;
+        }
     }
 </style>

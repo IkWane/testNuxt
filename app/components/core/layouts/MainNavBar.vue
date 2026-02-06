@@ -2,7 +2,7 @@
     <div>
         <ul v-if="links">
             <li v-for="(link, index) in links" :key="`section-link-button-${index}`" >
-                <BaseButton :id="giveName(index)" :text=link.name @buttonDown="() => {changeSelected(link.id)}" />
+                <BaseButton :id="giveName(index)" @buttonDown="changeSelected(link)">{{ $t(link) }}</BaseButton>
             </li>
         </ul>
         <Selector :width="width" :height="height" :posX="posX" :posY="posY" :smooth="selector_smooth" />
@@ -10,6 +10,8 @@
 </template>
 
 <script setup>
+    import { useResourceStore } from '~/store/resource.store';
+
     const props = defineProps({
         links: {type: Object, required: true, default: () => null},
     });
@@ -24,16 +26,18 @@
     const posY = ref(0);
     const selector_smooth = ref(true);
 
-    let selected = props.links[0].id;
+    const resourceStore = useResourceStore();
+    const { selected, langfr } = storeToRefs(resourceStore);
     
-    const emit = defineEmits(["changed"]);
-    
-    const changeSelected = (newValue, smooth = true) => {
-        selected = newValue;
-        emit("changed", newValue);
+    const changeSelected = (newValue, smooth = true, change = true) => {
+        if (change) {
+            selected.value = newValue;
+        }
+        
         let index = props.links.findIndex((value, index) => {
-            return value.id === newValue;
+            return value === newValue;
         });
+        
         const el = document.getElementById(giveName(index));
         width.value = el.offsetWidth + 10;
         height.value = el.offsetHeight + 10;
@@ -41,22 +45,32 @@
         posY.value = el.offsetTop - 5;
         selector_smooth.value = smooth;
     }
-    onMounted(() => {
-        changeSelected(selected, false);
+    onBeforeMount(() => {
         window.addEventListener("resize", resizeHandler);
+    });
+    onMounted(() => {
+        changeSelected(selected.value, false, false);
     });
 
     onUnmounted(() => {
         window.removeEventListener("resize", resizeHandler)
     });
 
+    watch(langfr, async () => {
+        await new Promise(res => setTimeout(res, 10));
+        changeSelected(selected.value, false, false);
+    });
+
     const resizeHandler = (e) => {
-        changeSelected(selected, false);
+        changeSelected(selected.value, false);
     }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
     ul {
         @apply flex flex-row;
+        * {
+            @apply z-10;
+        }
     }
 </style>

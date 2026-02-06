@@ -1,5 +1,7 @@
 <template>
-    <img src="/images/saucisson.png" />
+    <div>
+        <img src="/images/saucisson.png" />
+    </div>
 </template>
 
 <script setup>

@@ -12,6 +12,8 @@ export default defineNuxtConfig({
     '@nuxt/icon', 
     '@nuxt/image',
     '@pinia/nuxt',
+    '@vee-validate/nuxt',
+    '@nuxtjs/i18n'
   ],
 
   css: [
@@ -24,4 +26,26 @@ export default defineNuxtConfig({
       // autoprefixer: {},
     },
   },
+
+  i18n: {
+    lazy: true,
+    types: 'composition',
+    langDir: 'locales/',
+    strategy: 'no_prefix',
+    defaultLocale: 'fr',
+    locales: [
+        {
+            code: 'fr',
+            files: [
+                'fr.json'
+            ]
+        },
+        {
+            code: 'en',
+            files: [
+                'en.json'
+            ]
+        }
+    ]
+  }
 })

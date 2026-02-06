@@ -1,11 +1,11 @@
 <template>
-    <button @mousedown="mouseDownEmit" @mouseup="mouseUpEmit" @mouseleave="mouseLeaveEmit" :type="type">{{ text }}</button>
+    <button :disabled="disabled" @mousedown="mouseDownEmit" @mouseup="mouseUpEmit" @mouseleave="mouseLeaveEmit" :type="type"><slot/></button>
 </template>
 
 <script setup>
     const props = defineProps({
-        text: {type: String, required: false, default: ""},
-        type: {type: String, required: false, default: "button"}
+        type: {type: String, required: false, default: "button"},
+        disabled: {type: Boolean, required: false, default: false}
     });
 
     const emit = defineEmits(["buttonDown", "buttonUp", "buttonLeave"]);
@@ -26,5 +26,8 @@
 <style scoped>
     button {
         @apply border-2 border-blue-900 bg-sky-700 m-1 p-1 rounded-lg text-white;
+    }
+    button:disabled {
+        @apply border-gray-900 bg-gray-700;
     }
 </style>
