@@ -23,8 +23,8 @@
 </script>
 
 <style scoped lang="scss">
-    header {
-        @apply bg-gradient-to-tl from-cyan-700 to-blue-900 py-3 flex flex-row z-50 sticky top-0;;
+    #main-header {
+        @apply bg-gradient-to-tl from-cyan-700 to-blue-900 py-3 flex flex-row flex-wrap z-50 sticky top-0;;
     }
     
     #navbar  {

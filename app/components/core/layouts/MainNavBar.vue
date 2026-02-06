@@ -68,7 +68,7 @@
 
 <style scoped lang="scss">
     ul {
-        @apply flex flex-row;
+        @apply flex flex-row flex-wrap;
         * {
             @apply z-10;
         }

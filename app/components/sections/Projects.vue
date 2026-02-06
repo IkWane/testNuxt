@@ -52,9 +52,11 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "This",
-                "Is",
-                "Sparta"
+                "Dans",
+                "La",
+                "Vallée",
+                "O",
+                "O"
             ]
         },
         {
@@ -65,9 +67,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "This",
-                "Is",
-                "Sparta"
+                "Ya",
+                "Pas",
+                "Wesh"
             ]
         },
         {
@@ -78,9 +80,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "This",
-                "Is",
-                "Sparta"
+                "We",
+                "Like",
+                "Fortnite"
             ]
         }
     ];
@@ -119,9 +121,9 @@
         @apply flex flex-row;
     }
     .small-cards-container {
-        @apply flex flex-row flex-wrap mr-auto w-[50vw];
+        @apply flex flex-row flex-wrap h-min mr-auto w-[50vw];
         div {
-            @apply m-8;
+            @apply m-4;
         }
     }
 </style>
