@@ -1,7 +1,9 @@
 <template>
     <header id="main-header">
         <AppLogo />
-        <MainNavBar id="navbar" :links="links" />
+        <div class="navbar-container">
+            <MainNavBar :links="links" />
+        </div>
         <LangSelect uniqueId="navbar" />
     </header>
 </template>
@@ -24,11 +26,11 @@
 
 <style scoped lang="scss">
     #main-header {
-        @apply bg-gradient-to-tl from-cyan-700 to-blue-900 py-3 flex flex-row flex-wrap z-50 sticky top-0;;
+        @apply bg-gradient-to-tl from-cyan-700 to-blue-900 py-3 flex flex-row flex-wrap justify-between z-50 sticky top-0;;
     }
     
-    #navbar  {
-        @apply mx-auto;
+    .navbar-container  {
+        @apply max-w-fit;
         * {
             @apply mx-2;
         }

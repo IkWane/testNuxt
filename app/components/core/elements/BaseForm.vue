@@ -1,8 +1,10 @@
 <template>
-    <h1>{{ title }}</h1>
-    <form class="contact-form" @submit="onSubmit">
-        <slot />
-    </form>
+    <div class="base-form-container">
+        <h1>{{ title }}</h1>
+        <form class="contact-form" @submit="onSubmit">
+            <slot />
+        </form>
+    </div>
 </template>
 
 <script setup>
@@ -31,5 +33,8 @@
     }
     h1 {
         @apply text-2xl
+    }
+    .base-form-container {
+        @apply w-[50vw] bg-gradient-to-tl from-blue-50 to-sky-200 p-4 rounded-2xl border-[2px] mx-auto;
     }
 </style>

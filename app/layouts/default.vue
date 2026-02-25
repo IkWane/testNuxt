@@ -15,9 +15,9 @@
     const links = [
         "home",
         "moving-box",
-        "saucisson",
         "projects",
         "contact",
+        "login"
     ];
 </script>   
 

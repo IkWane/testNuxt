@@ -1,9 +1,9 @@
 <template>
-    <div>
+    <div class="lang-select-container">
         <BaseButton :id="`fr-lang-button${uniqueId}`" class="lang-button" @buttonDown="changeSelected(true)">FR</BaseButton>
         <BaseButton :id="`en-lang-button${uniqueId}`" class="lang-button" @buttonDown="changeSelected(false)">EN</BaseButton>
+        <Selector :width="width" :height="height" :posX="posX" :posY="posY" :smooth="selector_smooth" />
     </div>
-    <Selector :width="width" :height="height" :posX="posX" :posY="posY" :smooth="selector_smooth" />
 </template>
 
 <script setup>
@@ -57,5 +57,8 @@
 <style lang="scss" scoped>
     .lang-button {
         @apply z-20 relative;
+    }
+    .lang-select-container {
+        @apply m-1;
     }
 </style>

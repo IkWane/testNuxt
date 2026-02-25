@@ -14,7 +14,5 @@
 </script>
 
 <style lang="scss" scoped>
-    .message-form-container {
-        @apply w-[50vw] bg-gradient-to-tl from-blue-50 to-sky-200 p-4 rounded-2xl border-[2px] mx-auto;
-    }
+
 </style>

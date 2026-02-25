@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="main-navbar">
         <ul v-if="links">
             <li v-for="(link, index) in links" :key="`section-link-button-${index}`" >
                 <BaseButton :id="giveName(index)" @buttonDown="changeSelected(link)">{{ $t(link) }}</BaseButton>
@@ -67,6 +67,9 @@
 </script>
 
 <style scoped lang="scss">
+    .main-navbar {
+        @apply max-w-fit;
+    }
     ul {
         @apply flex flex-row flex-wrap;
         * {

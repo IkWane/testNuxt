@@ -1,13 +1,14 @@
 export const useResourceStore = defineStore('resources', {
     state: () => ({
         selected: 'home',
-        user: {
+        current_user: {
             profile: {
                 username: null,
                 password: null
             },
             isConnected: false
         },
+        users: [],
         langfr: false,
         sectionHeight: null
     }),

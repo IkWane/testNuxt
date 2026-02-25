@@ -10,5 +10,7 @@
 </script>
 
 <style lang="scss" scoped>
-    
+    .contact-container > * {
+        @apply my-5;
+    }
 </style>

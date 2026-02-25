@@ -26,9 +26,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "Css", 
-                "Test", 
-                "blabla"
+                "C#", 
+                ".NET", 
+                "Blazor"
             ]
         },
         {
@@ -39,9 +39,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "This",
-                "Is",
-                "Sparta"
+                "JS",
+                "HTML",
+                "CSS"
             ]
         },
         {
@@ -52,11 +52,8 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "Dans",
-                "La",
-                "Vallée",
-                "O",
-                "O"
+                "VueJS",
+                "Tailwind"
             ]
         },
         {
@@ -67,9 +64,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "Ya",
-                "Pas",
-                "Wesh"
+                "Unity",
+                "C#",
+                "Blender"
             ]
         },
         {
@@ -80,9 +77,9 @@
              where a real text with real informations should go. If you see this text in a production environment, \
              please report it to this website's administrator.",
             tags: [
-                "We",
-                "Like",
-                "Fortnite"
+                "C++",
+                "SFML",
+                "GLSL"
             ]
         }
     ];

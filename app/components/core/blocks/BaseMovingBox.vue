@@ -21,6 +21,7 @@
                 let container = document.getElementById("box-section-container");
                 posX = Math.random() * (container.offsetWidth - 64);
                 posY = Math.random() * (sectionHeight.value - 64);
+                console.log(sectionHeight.value);
             }
             else {
                 x += (posX - x)/8;
