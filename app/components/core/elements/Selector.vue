@@ -66,9 +66,14 @@
         startSizeDist = Math.sqrt((props.width - width)**2 + (props.height - height)**2);
     });
 
+    let interval;
+
     onMounted(() => {
-        setInterval(update, 16);
+        interval = setInterval(update, 16);
     });
+    onUnmounted(() => {
+        clearInterval(interval)
+    })
 </script>
 
 <style lang="scss" scoped>

@@ -9,7 +9,7 @@ import { useResourceStore } from './store/resource.store';
 
     const { setLocale } = useI18n();
     const resourceStore = useResourceStore();
-    const { langfr, sectionHeight } = storeToRefs(resourceStore);
+    const { langfr } = storeToRefs(resourceStore);
     watch(langfr, () => {
         setLocale(langfr.value ? "fr" : "en");
     });

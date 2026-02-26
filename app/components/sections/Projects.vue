@@ -1,10 +1,10 @@
 <template>
     <div class="projects-container">
         <div class="small-cards-container" >
-            <SmallProjectCard v-for="(project, index) in projects" :data="project" :key="`small-card-${index}`" :id="`small-card-${index}`" :identifier="`${index}`" @clicked="changeSelected" />
+            <SmallProjectCard v-for="(project, index) in projects" :data="project" :key="`small-card-${index}`" :id="`small-card-${index}`" :identifier=index @clicked="changeSelected" />
         </div>
         <BigProjectCard :data="projects[selected]" />
-        <Selector speed=5 :width="width" :height="height" :posX="posX" :posY="posY" :smooth="selector_smooth" />
+        <Selector :speed=5 :width="width" :height="height" :posX="posX" :posY="posY" :smooth="selector_smooth" />
     </div>
 </template>
 

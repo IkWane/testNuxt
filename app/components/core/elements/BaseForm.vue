@@ -3,6 +3,7 @@
         <h1>{{ title }}</h1>
         <form class="contact-form" @submit="onSubmit">
             <slot />
+            <BaseButton :disabled="isSubmitting" type="submit">{{ submitText }}</BaseButton>
         </form>
     </div>
 </template>
@@ -12,11 +13,12 @@
 
     const props = defineProps({
         title: { type: String, required: false, default: () => "" },
+        submitText: { type: String, required: false, default: () => "Submit"}
     })
 
     const emit = defineEmits(["submit"]);
 
-    const { handleSubmit, meta, isSubmiting, resetForm } = useForm();
+    const { handleSubmit, meta, isSubmitting, resetForm } = useForm();
     
     const onSubmit = handleSubmit((values) => {
         emit("submit", values);

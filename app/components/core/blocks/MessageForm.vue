@@ -3,7 +3,6 @@
         <BaseForm title="Send me a message !" @submit="onSubmit">
             <BaseFormTextArea fieldName="message" label="Message" placeholder="speak your mind !" rules="required|min:50" height="300px"/>
             <BaseFormInput fieldName="email" label="E-mail" placeholder="you@example.com" rules="required|email"/>
-            <BaseButton :disabled="isSubmiting" type="submit">Submit</BaseButton>
         </BaseForm>
     </div>
 </template>

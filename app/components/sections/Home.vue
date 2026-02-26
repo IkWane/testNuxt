@@ -9,7 +9,9 @@
 <script setup>
     const count = ref(0);
 
-    const changeCount = (n) => count.value += n;
+    const changeCount = (n) => {
+        count.value += n;
+    }
 </script>
 
 <style lang="scss" scoped>

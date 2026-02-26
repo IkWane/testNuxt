@@ -1,9 +1,8 @@
 <template>
     <div class="signin-form-container">
-        <BaseForm title="Sign in" @submit="onSubmit">
+        <BaseForm title="Register" submitText="Sign in" @submit="onSubmit">
             <BaseFormInput fieldName="username" label="Username" rules="required" />
             <BaseFormInput fieldName="password" label="Password" rules="required|password" />
-            <BaseButton :disabled="isSubmiting" type="submit">Sign in</BaseButton> 
             <BaseFormError :error="error" />
         </BaseForm>
     </div>

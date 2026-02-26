@@ -13,7 +13,7 @@
         fieldName: { type: String, required: true, default: () => null },
         label: { type: String, required: true, default: () => "" },
         placeholder: { type: String, required: false, default: () => "" },
-        rules: {type: Object, required: true, default: () => null},
+        rules: {type: String, required: true, default: () => ""},
         height: { type: String, required: false, default: () => 20 },
     });
 

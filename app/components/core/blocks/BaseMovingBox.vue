@@ -8,6 +8,8 @@
     import { useResourceStore } from '~/store/resource.store';
     const resourceStore = useResourceStore();
     const { sectionHeight } = storeToRefs(resourceStore);
+    const { mouseX, mouseY } = useMousePosition();
+    let interval;
 
     onMounted(() => {
         const box = document.getElementById("box");
@@ -15,13 +17,11 @@
         let posY = 0;
         let x = 0;
         let y = 0;
-        setInterval(() => {
-            console.log(sectionHeight.value);   
+        interval = setInterval(() => { 
             if (Math.abs(posX - x) < 5 && Math.abs(posY - y) < 5) {
                 let container = document.getElementById("box-section-container");
-                posX = Math.random() * (container.offsetWidth - 64);
-                posY = Math.random() * (sectionHeight.value - 64);
-                console.log(sectionHeight.value);
+                posX = mouseX.value;
+                posY = mouseY.value;
             }
             else {
                 x += (posX - x)/8;
@@ -32,11 +32,15 @@
             box.style.top = y + "px";
         }, 16);
     });
+
+    onUnmounted(() => {
+        clearInterval(interval);
+    })
 </script>
 
 <style lang="scss" scoped>
     #box {
-        @apply size-16 bg-sky-500 relative;
+        @apply size-16 bg-sky-500 absolute;
     }
     #box-container {
         @apply h-[80vh];
